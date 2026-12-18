@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ENTRAPMENTx512 — ABYSM Shop</title>
+<meta property="og:title" content="ENTRAPMENTx512 — ABYSM Shop">
+<meta property="og:description" content="ABYSM dark streetwear. Heavyweight. Oversized. Control the Chaos.">
+<meta property="og:image" content="https://entrapmentx512.pages.dev/images/share-card.jpg">
+<meta property="og:url" content="https://entrapmentx512.pages.dev/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announce">FREE SHIPPING OVER $150 &nbsp;//&nbsp; NO RESTOCKS &nbsp;//&nbsp; NEW DROP LIVE</div>
+
+<header class="header">
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="logo" href="#">ABYSM</a>
+  <nav class="nav" id="mainNav">
+    <button data-drop="ALL">All Drops</button>
+    <button data-cat="Hoodies">Hoodies</button>
+    <button data-cat="Tees">Tees</button>
+    <button data-cat="Bottoms">Bottoms</button>
+    <button data-cat="Jackets">Jackets</button>
+    <button data-cat="Accessories">Accessories</button>
+  </nav>
+  <button class="cart-btn" id="openCart">🛍 CART <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+  <img src="images/image_8602a676421b.webp" alt="Alley editorial - ABYSM" class="hero-img">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-kicker">ABYSM — DARK STREETWEAR • HEAVYWEIGHT • OVERSIZED</p>
+    <h1>ENTRAPMENTx512</h1>
+    <p class="hero-sub">ABYSM — Dark streetwear. Heavyweight. Oversized. Built for the fit.</p>
+    <div class="hero-cta">
+      <button class="btn-red" onclick="scrollToGrid()">SHOP THE NEW DROP →</button>
+      <button class="btn-ghost" onclick="setDrop('ALL');scrollToGrid()">SHOP ALL DROPS</button>
+    </div>
+    <div class="hero-stats"><span>400 GSM</span><span>OVERSIZED FIT</span><span>LIMITED DROPS</span></div>
+  </div>
+</section>
+
+<section class="toolbar-wrap" id="shop">
+  <div class="drop-tabs" id="dropTabs">
+    <button data-drop="ALL" class="active">ALL</button>
+    <button data-drop="DROP 01">DROP 01 WORLD BURN</button>
+    <button data-drop="DROP 02">DROP 02 SURVEILLANCE</button>
+    <button data-drop="DROP 03">DROP 03 SYSTEM ERROR</button>
+    <button data-drop="DROP 04">DROP 04 DISTORT REALITY</button>
+    <button data-drop="ACCESSORIES">ACCESSORIES</button>
+  </div>
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Search products..." />
+    <select id="catSelect">
+      <option value="All">All Categories</option>
+      <option>Hoodies</option><option>Tees</option><option>Bottoms</option><option>Jackets</option><option>Accessories</option>
+    </select>
+    <select id="sortSelect">
+      <option value="Featured">Sort: Featured</option>
+      <option value="Low">Price: Low to High</option>
+      <option value="High">Price: High to Low</option>
+    </select>
+  </div>
+  <p class="result-count" id="resultCount"></p>
+</section>
+
+<main>
+  <div class="grid" id="productGrid"></div>
+</main>
+
+<section class="info-strip">
+  <div><h3>HEAVYWEIGHT 400 GSM</h3><p>Thick, structured cotton that holds its shape.</p></div>
+  <div><h3>OVERSIZED FIT</h3><p>Boxy, dropped shoulders, made for layering.</p></div>
+  <div><h3>LIMITED — NO RESTOCKS</h3><p>When a drop is gone, it's gone.</p></div>
+</section>
+
+<footer>
+  <div class="foot-top">
+    <div><h2>ABYSM</h2><p>Dark streetwear. Built inside the culture.</p></div>
+    <form id="newsForm"><label>Join the drop list</label><div><input id="newsEmail" type="email" placeholder="Email" required><button>JOIN</button></div><small id="newsMsg"></small></form>
+  </div>
+  <p class="copy">© 2026 ABYSM — ENTRAPMENTx512. All rights reserved.</p>
+</footer>
+
+<!-- Product Modal -->
+<div class="overlay" id="modalOverlay" hidden>
+  <div class="modal">
+    <button class="close" id="closeModal">✕</button>
+    <img id="modalImg" src="" alt="">
+    <div class="modal-info">
+      <p class="modal-drop" id="modalDrop"></p>
+      <h2 id="modalName"></h2>
+      <p class="modal-price" id="modalPrice"></p>
+      <p id="modalDesc"></p>
+      <p class="spec"><span id="modalGsm"></span> • Oversized Fit • Black</p>
+      <label>Size</label>
+      <div class="sizes" id="sizeRow"></div>
+      <label>Quantity</label>
+      <div class="qty"><button id="qtyMinus">−</button><span id="qtyVal">1</span><button id="qtyPlus">+</button></div>
+      <button class="btn-red full" id="addToCartBtn">ADD TO CART</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="overlay" id="cartOverlay" hidden>
+  <aside class="cart">
+    <div class="cart-head"><h2>YOUR CART (<span id="cartCount2">0</span>)</h2><button id="closeCart">✕</button></div>
+    <div class="ship"><p id="shipMsg"></p><div class="bar"><div id="shipBar"></div></div></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="row"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+      <div class="row"><span>Shipping</span><b id="shipping">Calculated at checkout</b></div>
+      <button class="btn-red full" id="checkoutBtn">CHECKOUT →</button>
+      <button class="btn-ghost full" id="continueBtn">CONTINUE SHOPPING</button>
+      <p class="checkout-msg" id="checkoutMsg"></p>
+    </div>
+  </aside>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
